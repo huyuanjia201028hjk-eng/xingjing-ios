@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ipa
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -80,7 +80,7 @@ jobs:
           exit 0
 
       - name: Diagnostics
-        if: always()
+        if: steps.build.outcome != 'success'
         run: |
           mkdir -p logs
           if [ -f xbuild.log ]; then
