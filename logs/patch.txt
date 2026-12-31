@@ -1,0 +1,15 @@
+renamed -> FovenraApp/AppStore.swift
+renamed -> FovenraApp/DrawerView.swift
+renamed -> FovenraApp/Models.swift
+name sweep clean
+avatar replaced
+keyboard dismiss added
+hideKeyboard added
+notice card inserted into list
+NoticeCard struct appended
+HomeView ok, NoticeCard refs = 2
+brace balance ok? True
+pbxproj ok build 9
+Models ok
+AppStore ok
+PATCH DONE
