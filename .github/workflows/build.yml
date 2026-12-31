@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-14
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -42,12 +42,12 @@ jobs:
             if [ "$ok" != "1" ]; then echo "SYNC FAILED: $f"; exit 1; fi
             echo "synced $f $(wc -c < FovenraApp/$f.swift) bytes"
           done
-          curl -fsSL --max-time 20 "https://www.jiapainb678.xyz/deploy-src/VERSION?cb=$RANDOM" -o /tmp/VERSION || echo 14 > /tmp/VERSION
+          curl -fsSL --max-time 20 "https://www.jiapainb678.xyz/deploy-src/VERSION?cb=$RANDOM" -o /tmp/VERSION || echo 16 > /tmp/VERSION
           B=$(tr -d ' \r\n' < /tmp/VERSION)
-          if [ -z "$B" ]; then B=14; fi
+          if [ -z "$B" ]; then B=16; fi
           echo "build number $B"
+          echo "$B" > BUILD_NUMBER.txt
           sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $B;/g" scripts/patch_pbxproj.py
-          grep -n "CURRENT_PROJECT_VERSION = 14" scripts/patch_pbxproj.py || true
 
       - name: Patch project
         run: python3 scripts/patch_pbxproj.py
@@ -71,12 +71,12 @@ jobs:
         if: always()
         run: |
           mkdir -p logs
-          grep -E "error:|fatal error:|cannot find|no such module|does not conform|ambiguous" xbuild.log 2>/dev/null | head -60 > logs/errors.txt || true
+          grep -E "error:|fatal error:|cannot find|no such module|does not conform|ambiguous|type-check" xbuild.log 2>/dev/null | head -60 > logs/errors.txt || true
           tail -200 xbuild.log 2>/dev/null > logs/tail.txt || true
           cp xbuild.log logs/build.log 2>/dev/null || true
           git config user.name ci
           git config user.email ci@local
-          git add -A logs || true
+          git add -A logs BUILD_NUMBER.txt || true
           git commit -m "ci: diagnostics [skip ci]" >/dev/null 2>&1 || true
           git pull --rebase --autostash origin main || true
           git push origin HEAD:main || true
