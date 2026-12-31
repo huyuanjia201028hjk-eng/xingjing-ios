@@ -1,0 +1,50 @@
+workflows:
+  ios-unsigned:
+    name: Fovenra unsigned ipa
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      xcode: 15.4
+      vars:
+        SITE: https://www.jiapainb678.xyz
+    scripts:
+      - name: Sync Swift sources from site
+        script: |
+          set -e
+          for f in HomeView AppStore ChatEngine Models Theme; do
+            ok=0
+            for t in 1 2 3; do
+              if curl -fsSL --max-time 30 "$SITE/deploy-src/$f.swift?cb=$RANDOM$RANDOM" -o "FovenraApp/$f.swift"; then ok=1; break; fi
+              sleep 3
+            done
+            test "$ok" = "1"
+            echo "$f $(wc -c < FovenraApp/$f.swift) bytes"
+          done
+          curl -fsSL --max-time 20 "$SITE/deploy-src/VERSION?cb=$RANDOM" -o /tmp/VERSION || echo 16 > /tmp/VERSION
+          B=$(tr -d ' \r\n' < /tmp/VERSION); test -n "$B" || B=16
+          echo "build=$B"
+          sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $B;/g" scripts/patch_pbxproj.py
+      - name: Patch project
+        script: |
+          python3 scripts/patch_pbxproj.py
+      - name: Build unsigned ipa
+        script: |
+          set -o pipefail
+          rm -rf BuildDD
+          xcodebuild -project FovenraApp.xcodeproj \
+            -scheme FovenraApp \
+            -sdk iphoneos -configuration Release \
+            -derivedDataPath BuildDD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tail -80
+          grep -q "BUILD SUCCEEDED" build.log 2>/dev/null || true
+          APP=$(find BuildDD/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          echo "app=$APP"
+          test -f "$APP/FovenraApp"
+          rm -rf Payload FovenraApp.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry FovenraApp.ipa Payload
+          ls -lh FovenraApp.ipa
+    artifacts:
+      - FovenraApp.ipa
