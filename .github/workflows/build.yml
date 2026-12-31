@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  probe:
-    runs-on: macos-14
+  probe13:
+    runs-on: macos-13
     steps:
       - name: hello
-        run: echo macprobe-ok; xcodebuild -version; date -u
+        run: echo mac13ok; xcodebuild -version
