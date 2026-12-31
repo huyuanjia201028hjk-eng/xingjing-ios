@@ -92,7 +92,6 @@ try:
         ]), 1)
         out('notice card inserted')
 
-    # ── 工具箱入口：输入条上的加号 ──
     if '@State private var showTools' not in h:
         old = '    @State private var showProfile = false'
         assert old in h, 'showProfile anchor missing'
@@ -113,7 +112,6 @@ try:
     io.open(hp, 'w', encoding='utf-8').write(h)
     out('HomeView base ok')
 
-    # ── 追加工具面板与三个客户端 ──
     if 'struct ToolsPanel' not in h:
         L = []
         A = L.append
@@ -151,7 +149,7 @@ try:
         A('        let (data, _) = try await URLSession.shared.data(for: r)')
         A('        let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]')
         A('        if (o["ok"] as? Bool) != true {')
-        A('            throw NSError(domain: "pic", code: 1, userInfo: [NSLocalizedDescriptionKey: "没找到和这个词对得上的图"])')
+        A('            throw NSError(domain: "pic", code: 1, userInfo: [NSLocalizedDescriptionKey: "没找到和这个词对得上的图"]')
         A('        }')
         A('        return o')
         A('    }')
@@ -166,7 +164,9 @@ try:
         A('        let (data, _) = try await URLSession.shared.data(for: r)')
         A('        let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]')
         A('        let a = (o["answer"] as? String) ?? (o["msg"] as? String) ?? ""')
-        A('        if a.isEmpty { throw NSError(domain: "vision", code: 1, userInfo: [NSLocalizedDescriptionKey: "这张图没看懂，换一张或加一句说明"]) }')
+        A('        if a.isEmpty {')
+        A('            throw NSError(domain: "vision", code: 1, userInfo: [NSLocalizedDescriptionKey: "这张图没看懂，换一张或加一句说明"]')
+        A('        }')
         A('        return a')
         A('    }')
         A('}')
@@ -200,7 +200,7 @@ try:
         A('                    .pickerStyle(.segmented)')
         A('                    .onChange(of: mode) { _ in reset() }')
         A('')
-        A('                    TextField(mode == 0 ? "让你的 AI 自己去查、自己去读，再回答" : (mode == 1 ? "想找什么图，比如 永州 夜景" : "这张图里想问什么（可不填）"), text: $q, axis: .vertical)')
+        A('                    TextField(mode == 0 ? "让你的 AI 去查、去读，再回答" : (mode == 1 ? "想找什么图，比如 永州 夜景" : "这张图想问什么（可不填）"), text: $q, axis: .vertical)')
         A('                        .lineLimit(1...4)')
         A('                        .font(.system(size: 16))')
         A('                        .padding(12)')
@@ -209,7 +209,7 @@ try:
         A('')
         A('                    if mode == 2 {')
         A('                        PhotosPicker(selection: $photo, matching: .images) {')
-        A('                            Label(imageData == nil ? "选一张照片" : "换一张照片", systemImage: "photo")
+        A('                            Label(imageData == nil ? "选一张照片" : "换一张照片", systemImage: "photo")')
         A('                                .font(.system(size: 15, weight: .medium))')
         A('                        }')
         A('                        .onChange(of: photo) { item in')
@@ -217,8 +217,8 @@ try:
         A('                            Task {')
         A('                                if let d = try? await item.loadTransferable(type: Data.self),')
         A('                                   let ui = UIImage(data: d),')
-        A('                                   let jpeg = ui.jpegData(compressionQuality: 0.72) {')
-        A('                                    await MainActor.run { imageData = jpeg }')
+        A('                                   let jp = ui.jpegData(compressionQuality: 0.72) {')
+        A('                                    await MainActor.run { imageData = jp }')
         A('                                }')
         A('                            }')
         A('                        }')
@@ -229,7 +229,7 @@ try:
         A('                    } label: {')
         A('                        HStack {')
         A('                            if busy { ProgressView().tint(.white) }')
-        A('                            Text(busy ? "在跑…" : "开始")
+        A('                            Text(busy ? "在跑…" : "开始")')
         A('                                .font(.system(size: 16, weight: .semibold))')
         A('                        }')
         A('                        .frame(maxWidth: .infinity)')
@@ -252,14 +252,14 @@ try:
         A('                        }')
         A('                        .padding(10)')
         A('                        .frame(maxWidth: .infinity, alignment: .leading)')
-        A('                        .background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: 0xF4F7FE)))
+        A('                        .background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: 0xF4F7FE))))')
         A('                    }')
         A('')
         A('                    if !answer.isEmpty {')
         A('                        Text(answer)')
-        A('                            .font(.system(size: 17))
+        A('                            .font(.system(size: 17))')
         A('                            .lineSpacing(7)')
-        A('                            .foregroundColor(Theme.ink2)
+        A('                            .foregroundColor(Theme.ink2)')
         A('                            .padding(14)')
         A('                            .frame(maxWidth: .infinity, alignment: .leading)')
         A('                            .background(RoundedRectangle(cornerRadius: 14).fill(.white))')
@@ -267,34 +267,42 @@ try:
         A('')
         A('                    if !picSrc.isEmpty {')
         A('                        VStack(alignment: .leading, spacing: 8) {')
-        A('                            RemoteImage(urlString: picSrc, contentMode: .fill)')
-        A('                                .frame(height: 260)')
-        A('                                .clipShape(RoundedRectangle(cornerRadius: 14))')
+        A('                            AsyncImage(url: URL(string: picSrc)) { ph in')
+        A('                                if let im = ph.image {')
+        A('                                    im.resizable().aspectRatio(contentMode: .fill)')
+        A('                                } else {')
+        A('                                    Color(hex: 0xEEF2F8)')
+        A('                                }')
+        A('                            }')
+        A('                            .frame(height: 260)')
+        A('                            .frame(maxWidth: .infinity)')
+        A('                            .clipped()')
+        A('                            .clipShape(RoundedRectangle(cornerRadius: 14))')
         A('                            if !picTitle.isEmpty {')
         A('                                Text(picTitle).font(.system(size: 14, weight: .medium)).foregroundColor(Theme.ink)')
         A('                            }')
         A('                            if !picCredit.isEmpty {')
         A('                                Text(picCredit).font(.system(size: 12)).foregroundColor(Theme.ink3)')
         A('                            }')
-        A('                            Button {
-                                store.send(q.isEmpty ? "找一张相关的图" : q + "（配图已找到，帮我讲讲它）")
-                                dismiss()
-                            } label: {
-                                Text("拿去问问 AI")
-                                    .font(.system(size: 14, weight: .semibold))
-                                    .foregroundColor(.white)
-                                    .padding(.horizontal, 14)
-                                    .padding(.vertical, 8)
-                                    .background(Capsule().fill(Theme.blue))
-                            }
-                            .buttonStyle(.plain)')
+        A('                            Button {')
+        A('                                store.send(q.isEmpty ? "找一张相关的图" : q + "（配图已找到，帮我讲讲它）")')
+        A('                                dismiss()')
+        A('                            } label: {')
+        A('                                Text("拿去问问 AI")')
+        A('                                    .font(.system(size: 14, weight: .semibold))')
+        A('                                    .foregroundColor(.white)')
+        A('                                    .padding(.horizontal, 14)')
+        A('                                    .padding(.vertical, 8)')
+        A('                                    .background(Capsule().fill(Theme.blue))')
+        A('                            }')
+        A('                            .buttonStyle(.plain)')
         A('                        }')
         A('                    }')
         A('                }')
         A('                .padding(18)')
         A('            }')
         A('            .background(Theme.bg)')
-        A('            .navigationTitle("工具")
+        A('            .navigationTitle("工具")')
         A('            .navigationBarTitleDisplayMode(.inline)')
         A('            .toolbar {')
         A('                ToolbarItem(placement: .navigationBarTrailing) {')
@@ -361,7 +369,6 @@ try:
     else:
         out('ToolsPanel already there')
 
-    # ── pbxproj ──
     p = 'FovenraApp.xcodeproj/project.pbxproj'
     s = io.open(p, encoding='utf-8').read()
     s = re.sub(r'INFOPLIST_KEY_CFBundleDisplayName = "[^"]*";',
@@ -383,7 +390,6 @@ try:
     io.open(p, 'w', encoding='utf-8').write(s)
     out('pbxproj ok build 10')
 
-    # ── Models ──
     mp = 'FovenraApp/Models.swift'
     m = io.open(mp, encoding='utf-8').read()
     if 'var announcement' not in m:
@@ -402,7 +408,6 @@ try:
     io.open(mp, 'w', encoding='utf-8').write(m)
     out('Models ok')
 
-    # ── AppStore ──
     ap = 'FovenraApp/AppStore.swift'
     a = io.open(ap, encoding='utf-8').read()
     if 'noticeShown' not in a:
