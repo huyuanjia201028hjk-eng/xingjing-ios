@@ -19,6 +19,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Prepare app icon
+        run: |
+          mkdir -p FovenraApp/Assets.xcassets/AppIcon.appiconset
+          OK=0
+          for U in \
+            "https://www.jiapainb678.xyz/assets/appicon.png" \
+            "https://aka.doubaocdn.com/s/taRV9jf0YQ" ; do
+            if curl -fsSL --max-time 90 "$U" -o /tmp/icon.png; then
+              if sips -z 1024 1024 /tmp/icon.png --out FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png >/dev/null 2>&1; then
+                OK=1; echo "icon from $U"; break
+              fi
+            fi
+          done
+          echo "icon_ok=$OK"
+          ls -l FovenraApp/Assets.xcassets/AppIcon.appiconset/ || true
+
+      - name: Patch project
+        run: python3 scripts/patch_pbxproj.py
+
       - name: Diagnose project
         run: |
           mkdir -p logs
@@ -38,7 +57,6 @@ jobs:
             build > build.log 2>&1
           echo "exit=$?"
           grep -E "(error:|fatal error:|The following build commands failed)" build.log | head -60 > logs/errors.txt || true
-          wc -l build.log logs/errors.txt || true
           tail -40 build.log
 
       - name: Push diagnostics
