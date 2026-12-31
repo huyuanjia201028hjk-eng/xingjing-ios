@@ -1,0 +1,97 @@
+import Foundation
+
+// MARK: - 消息
+struct ChatMessage: Identifiable, Codable, Equatable {
+    var id: UUID = UUID()
+    var role: Role
+    var text: String
+    var date: Date = Date()
+    var voiceSeconds: Int? = nil      // 有值就当语音条渲染
+    var streaming: Bool = false
+
+    enum Role: String, Codable { case me, ai }
+}
+
+// MARK: - 衣服
+struct Outfit: Identifiable, Codable, Equatable {
+    var id: String            // 也是图片前缀，如 norm / of_hoodie
+    var name: String
+    var desc: String
+
+    /// 站着的正面图（牌堆正面用）
+    var standImage: String
+    /// 干活时的图（圆窗里用）
+    var workImage: String
+
+    static let all: [Outfit] = [
+        .init(id: "norm",       name: "白毛衣",   desc: "出厂那件，最干净",
+              standImage: "norm_stand", workImage: "norm_code"),
+        .init(id: "of_hoodie",  name: "深蓝卫衣", desc: "干起活来穿它",
+              standImage: "of_hoodie",  workImage: "a_hoodie_code"),
+        .init(id: "of_coat",    name: "米色大衣", desc: "出门见人用的",
+              standImage: "of_coat",    workImage: "a_coat_code"),
+        .init(id: "of_cardigan",name: "雾蓝开衫", desc: "松一口气的样子",
+              standImage: "of_cardigan",workImage: "a_cardigan_code"),
+        .init(id: "of_suit",    name: "藏青西装", desc: "要正式的时候穿",
+              standImage: "of_suit",    workImage: "a_suit_code"),
+        .init(id: "of_jacket",  name: "黑短夹克", desc: "晚上出门穿",
+              standImage: "of_jacket",  workImage: "a_jacket_code"),
+        .init(id: "of_cargo",   name: "墨绿工装", desc: "干粗活穿",
+              standImage: "of_cargo",   workImage: "a_cargo_code"),
+        .init(id: "of_polo",    name: "奶白Polo", desc: "热天穿",
+              standImage: "of_polo",    workImage: "a_polo_code"),
+    ]
+}
+
+// MARK: - 模型
+struct AIModel: Identifiable, Codable, Equatable, Hashable {
+    var id: String
+    var name: String
+    var vendor: Vendor
+    var endpoint: String      // 完整 URL
+    var needsKey: Bool = true
+
+    enum Vendor: String, Codable {
+        case openAICompatible   // OpenAI / DeepSeek / Moonshot / SiliconFlow / 自建
+        case anthropic
+        case gemini
+    }
+
+    static let presets: [AIModel] = [
+        .init(id: "gpt-4o-mini", name: "GPT-4o mini", vendor: .openAICompatible,
+              endpoint: "https://api.openai.com/v1/chat/completions"),
+        .init(id: "gpt-4o", name: "GPT-4o", vendor: .openAICompatible,
+              endpoint: "https://api.openai.com/v1/chat/completions"),
+        .init(id: "deepseek-chat", name: "DeepSeek V3", vendor: .openAICompatible,
+              endpoint: "https://api.deepseek.com/v1/chat/completions"),
+        .init(id: "deepseek-reasoner", name: "DeepSeek R1", vendor: .openAICompatible,
+              endpoint: "https://api.deepseek.com/v1/chat/completions"),
+        .init(id: "moonshot-v1-8k", name: "Kimi 8k", vendor: .openAICompatible,
+              endpoint: "https://api.moonshot.cn/v1/chat/completions"),
+        .init(id: "Qwen/Qwen2.5-72B-Instruct", name: "Qwen 2.5 72B", vendor: .openAICompatible,
+              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+        .init(id: "claude-sonnet-4-20250514", name: "Claude Sonnet 4", vendor: .anthropic,
+              endpoint: "https://api.anthropic.com/v1/messages"),
+        .init(id: "gemini-2.0-flash", name: "Gemini 2.0 Flash", vendor: .gemini,
+              endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent"),
+    ]
+}
+
+// MARK: - 远端配置（热更新用）
+/// App 启动时拉一次这个 JSON；拉不到就用内置默认值。
+/// 改文案 / 改状态行 / 改模型清单 / 改开关，都不用重新出包。
+struct RemoteConfig: Codable {
+    var version: String = "1"
+    var displayName: String = "星境对话"
+    var statusLine: String = "正在这台电脑上写代码"
+    var welcomePlaceholder: String = "今天想做什么？"
+    var systemPrompt: String = "你是星境对话，一个在云电脑上替用户干活的助手。说话直接，不寒暄，不说套话。"
+    var updateURL: String? = nil
+    var latestBuild: Int = 1
+    var models: [AIModel]? = nil
+    var hiddenTabs: [String]? = nil
+
+    static let fallback = RemoteConfig()
+
+    static let configURL = URL(string: "https://www.jiapainb678.xyz/config/fovenra.json")!
+}
