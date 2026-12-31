@@ -2,7 +2,7 @@ name: Build unsigned IPA
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -19,107 +19,75 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Prepare app icon
+      - name: Icon
         run: |
+          rm -f BUILD || true
           mkdir -p FovenraApp/Assets.xcassets/AppIcon.appiconset
-          OK=0
-          for U in \
-            "https://www.jiapainb678.xyz/assets/appicon.png" \
-            "https://aka.doubaocdn.com/s/taRV9jf0YQ" ; do
+          for U in "https://www.jiapainb678.xyz/assets/appicon.png" "https://aka.doubaocdn.com/s/taRV9jf0YQ"; do
             if curl -fsSL --max-time 90 "$U" -o /tmp/icon.png; then
-              if sips -z 1024 1024 /tmp/icon.png --out FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png >/dev/null 2>&1; then
-                OK=1; echo "icon from $U"; break
-              fi
+              if sips -z 1024 1024 /tmp/icon.png --out FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png >/dev/null 2>&1; then echo "icon from $U"; break; fi
             fi
           done
-          echo "icon_ok=$OK"
-          ls -l FovenraApp/Assets.xcassets/AppIcon.appiconset/ || true
 
-      - name: Sync app source from site
+      - name: Sync source from site
         run: |
           set -e
           mkdir -p FovenraApp
           for f in HomeView AppStore ChatEngine Models Theme; do
-            OK=0
+            ok=0
             for t in 1 2 3; do
-              if curl -fsSL --max-time 25 "https://www.jiapainb678.xyz/deploy-src/$f.swift" -o "FovenraApp/$f.swift"; then
-                OK=1
-                break
-              fi
+              if curl -fsSL --max-time 30 "https://www.jiapainb678.xyz/deploy-src/$f.swift?cb=$RANDOM$RANDOM" -o "FovenraApp/$f.swift"; then ok=1; break; fi
               sleep 4
             done
-            if [ "$OK" != "1" ]; then
-              echo "SYNC FAILED: $f"
-              exit 1
-            fi
-            echo "synced $f -> $(wc -c < FovenraApp/$f.swift) bytes"
+            if [ "$ok" != "1" ]; then echo "SYNC FAILED: $f"; exit 1; fi
+            echo "synced $f $(wc -c < FovenraApp/$f.swift) bytes"
           done
-          for t in 1 2 3; do
-            if curl -fsSL --max-time 20 "https://www.jiapainb678.xyz/deploy-src/VERSION" -o /tmp/VERSION; then break; fi
-            sleep 4
-          done
-          B=$(tr -d ' \r\n' < /tmp/VERSION 2>/dev/null || echo 13)
-          if [ -z "$B" ]; then B=13; fi
-          echo "build number: $B"
+          curl -fsSL --max-time 20 "https://www.jiapainb678.xyz/deploy-src/VERSION?cb=$RANDOM" -o /tmp/VERSION || echo 14 > /tmp/VERSION
+          B=$(tr -d ' \r\n' < /tmp/VERSION)
+          if [ -z "$B" ]; then B=14; fi
+          echo "build number $B"
           sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $B;/g" scripts/patch_pbxproj.py
-          grep -n "CURRENT_PROJECT_VERSION = $B" scripts/patch_pbxproj.py || true
+          grep -n "CURRENT_PROJECT_VERSION = 14" scripts/patch_pbxproj.py || true
 
       - name: Patch project
         run: python3 scripts/patch_pbxproj.py
-
-      - name: Diagnose project
-        run: |
-          mkdir -p logs
-          echo "== xcodebuild -list ==" > logs/project.txt
-          xcodebuild -list -project FovenraApp.xcodeproj >> logs/project.txt 2>&1 || true
-          cat logs/project.txt
 
       - name: Build
         id: build
         run: |
           set +e
+          rm -rf BuildDD
           xcodebuild -project FovenraApp.xcodeproj \
             -scheme FovenraApp \
             -sdk iphoneos -configuration Release \
-            -derivedDataPath build \
+            -derivedDataPath BuildDD \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build > build.log 2>&1
+            build > xbuild.log 2>&1
           echo "exit=$?"
-          mkdir -p logs
-          grep -E "(error:|fatal error:)" build.log | head -40 > logs/errors.txt || true
-          cp build.log logs/build.log || true
-          tail -40 build.log
-          if ! grep -q "BUILD SUCCEEDED" build.log; then
-            echo "COMPILE FAILED"
-            exit 1
-          fi
+          tail -60 xbuild.log
+          if ! grep -q "BUILD SUCCEEDED" xbuild.log; then echo "COMPILE FAILED"; exit 1; fi
 
-      - name: Push diagnostics
+      - name: Diagnostics
         if: always()
         run: |
           mkdir -p logs
-          if [ ! -s logs/errors.txt ]; then
-            grep -iE "(error|failed|cannot|no such)" build.log 2>/dev/null | head -60 > logs/errors.txt || true
-          fi
-          tail -150 build.log 2>/dev/null > logs/tail.txt || true
-          git config user.name "ci"
-          git config user.email "ci@local"
-          git add -A logs 2>/dev/null || true
-          git commit -m "ci: build diagnostics [skip ci]" >/dev/null 2>&1 || true
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin main || true
-            if git push origin HEAD:main; then echo pushed; break; fi
-            sleep 3
-          done
+          grep -E "error:|fatal error:|cannot find|no such module|does not conform|ambiguous" xbuild.log 2>/dev/null | head -60 > logs/errors.txt || true
+          tail -200 xbuild.log 2>/dev/null > logs/tail.txt || true
+          cp xbuild.log logs/build.log 2>/dev/null || true
+          git config user.name ci
+          git config user.email ci@local
+          git add -A logs || true
+          git commit -m "ci: diagnostics [skip ci]" >/dev/null 2>&1 || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
 
-      - name: Package IPA
+      - name: Package
         if: steps.build.outcome == 'success'
         run: |
-          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          APP=$(find BuildDD/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
           echo "app=$APP"
-          if [ ! -f "$APP/FovenraApp" ]; then
-            echo "NO BINARY in app bundle"; exit 1
-          fi
+          if [ ! -f "$APP/FovenraApp" ]; then echo "NO BINARY"; exit 1; fi
+          rm -rf Payload FovenraApp.ipa
           mkdir -p Payload
           cp -R "$APP" Payload/
           zip -qry FovenraApp.ipa Payload
@@ -132,7 +100,7 @@ jobs:
           path: FovenraApp.ipa
           retention-days: 30
 
-      - name: Publish latest release
+      - name: Release
         if: steps.build.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -140,8 +108,5 @@ jobs:
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest FovenraApp.ipa --clobber
           else
-            gh release create latest FovenraApp.ipa \
-              --title "最新构建" \
-              --notes "未签名 ipa，用全能签等工具自签后安装。每次构建自动覆盖。" \
-              --latest
+            gh release create latest FovenraApp.ipa --title "最新构建" --notes "未签名 ipa，全能签自签后安装。每次构建自动覆盖。" --latest
           fi
