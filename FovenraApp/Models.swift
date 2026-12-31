@@ -6,7 +6,7 @@ struct ChatMessage: Identifiable, Codable, Equatable {
     var role: Role
     var text: String
     var date: Date = Date()
-    var voiceSeconds: Int? = nil      // 有值就当语音条渲染
+    var voiceSeconds: Int? = nil
     var streaming: Bool = false
 
     enum Role: String, Codable { case me, ai }
@@ -14,13 +14,10 @@ struct ChatMessage: Identifiable, Codable, Equatable {
 
 // MARK: - 衣服
 struct Outfit: Identifiable, Codable, Equatable {
-    var id: String            // 也是图片前缀，如 norm / of_hoodie
+    var id: String
     var name: String
     var desc: String
-
-    /// 站着的正面图（牌堆正面用）
     var standImage: String
-    /// 干活时的图（圆窗里用）
     var workImage: String
 
     static let all: [Outfit] = [
@@ -48,35 +45,59 @@ struct AIModel: Identifiable, Codable, Equatable, Hashable {
     var id: String
     var name: String
     var vendor: Vendor
-    var endpoint: String      // 完整 URL
+    var endpoint: String
     var needsKey: Bool = true
 
     enum Vendor: String, Codable {
-        case openAICompatible   // OpenAI / DeepSeek / Moonshot / SiliconFlow / Pollinations
+        case openAICompatible   // OpenAI / DeepSeek / SiliconFlow / Moonshot / 智谱 / Ollama / Pollinations
         case anthropic
         case gemini
     }
 
     static let presets: [AIModel] = [
-        // 免 Key，装上就能聊。走 Pollinations 的 OpenAI 兼容接口。
+        // ── 免 Key，装上直接能用 ──
         .init(id: "openai", name: "免 Key 试用", vendor: .openAICompatible,
               endpoint: "https://text.pollinations.ai/openai", needsKey: false),
+
+        // ── 开源模型（SiliconFlow 一个 Key 全部通用）──
+        .init(id: "deepseek-ai/DeepSeek-V3", name: "开源 · DeepSeek V3", vendor: .openAICompatible,
+              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+        .init(id: "deepseek-ai/DeepSeek-R1", name: "开源 · DeepSeek R1", vendor: .openAICompatible,
+              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+        .init(id: "Qwen/Qwen2.5-72B-Instruct", name: "开源 · Qwen2.5 72B", vendor: .openAICompatible,
+              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+        .init(id: "Qwen/Qwen2.5-Coder-32B-Instruct", name: "开源 · Qwen Coder 32B", vendor: .openAICompatible,
+              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+        .init(id: "Qwen/QwQ-32B", name: "开源 · QwQ 32B", vendor: .openAICompatible,
+              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+        .init(id: "THUDM/GLM-4-9B-32K", name: "开源 · GLM-4 9B", vendor: .openAICompatible,
+              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+        .init(id: "meta-llama/Llama-3.3-70B-Instruct", name: "开源 · Llama 3.3 70B", vendor: .openAICompatible,
+              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+        .init(id: "mistralai/Mistral-7B-Instruct-v0.3", name: "开源 · Mistral 7B", vendor: .openAICompatible,
+              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+
+        // ── 商业模型（各自官方 Key）──
         .init(id: "gpt-4o-mini", name: "GPT-4o mini", vendor: .openAICompatible,
               endpoint: "https://api.openai.com/v1/chat/completions"),
         .init(id: "gpt-4o", name: "GPT-4o", vendor: .openAICompatible,
               endpoint: "https://api.openai.com/v1/chat/completions"),
-        .init(id: "deepseek-chat", name: "DeepSeek V3", vendor: .openAICompatible,
+        .init(id: "deepseek-chat", name: "DeepSeek V3（官方）", vendor: .openAICompatible,
               endpoint: "https://api.deepseek.com/v1/chat/completions"),
-        .init(id: "deepseek-reasoner", name: "DeepSeek R1", vendor: .openAICompatible,
+        .init(id: "deepseek-reasoner", name: "DeepSeek R1（官方）", vendor: .openAICompatible,
               endpoint: "https://api.deepseek.com/v1/chat/completions"),
         .init(id: "moonshot-v1-8k", name: "Kimi 8k", vendor: .openAICompatible,
               endpoint: "https://api.moonshot.cn/v1/chat/completions"),
-        .init(id: "Qwen/Qwen2.5-72B-Instruct", name: "Qwen 2.5 72B", vendor: .openAICompatible,
-              endpoint: "https://api.siliconflow.cn/v1/chat/completions"),
+        .init(id: "glm-4-plus", name: "智谱 GLM-4 Plus", vendor: .openAICompatible,
+              endpoint: "https://open.bigmodel.cn/api/paas/v4/chat/completions"),
         .init(id: "claude-sonnet-4-20250514", name: "Claude Sonnet 4", vendor: .anthropic,
               endpoint: "https://api.anthropic.com/v1/messages"),
         .init(id: "gemini-2.0-flash", name: "Gemini 2.0 Flash", vendor: .gemini,
               endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent"),
+
+        // ── 本地（iPhone 上一般连不上，桌面跑 Ollama 才有意义）──
+        .init(id: "llama3.1", name: "本地 Ollama", vendor: .openAICompatible,
+              endpoint: "http://127.0.0.1:11434/v1/chat/completions"),
     ]
 }
 
