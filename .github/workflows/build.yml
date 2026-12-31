@@ -54,8 +54,15 @@ jobs:
             fi
             echo "synced $f -> $(wc -c < FovenraApp/$f.swift) bytes"
           done
-          sed -i '' 's/CURRENT_PROJECT_VERSION = 11;/CURRENT_PROJECT_VERSION = 12;/g' scripts/patch_pbxproj.py
-          grep -n 'CURRENT_PROJECT_VERSION = 12' scripts/patch_pbxproj.py || true
+          for t in 1 2 3; do
+            if curl -fsSL --max-time 20 "https://www.jiapainb678.xyz/deploy-src/VERSION" -o /tmp/VERSION; then break; fi
+            sleep 4
+          done
+          B=$(tr -d ' \r\n' < /tmp/VERSION 2>/dev/null || echo 13)
+          if [ -z "$B" ]; then B=13; fi
+          echo "build number: $B"
+          sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $B;/g" scripts/patch_pbxproj.py
+          grep -n "CURRENT_PROJECT_VERSION = $B" scripts/patch_pbxproj.py || true
 
       - name: Patch project
         run: python3 scripts/patch_pbxproj.py
