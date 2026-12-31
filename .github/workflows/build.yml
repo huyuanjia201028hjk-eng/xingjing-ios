@@ -35,6 +35,28 @@ jobs:
           echo "icon_ok=$OK"
           ls -l FovenraApp/Assets.xcassets/AppIcon.appiconset/ || true
 
+      - name: Sync app source from site
+        run: |
+          set -e
+          mkdir -p FovenraApp
+          for f in HomeView AppStore ChatEngine Models Theme; do
+            OK=0
+            for t in 1 2 3; do
+              if curl -fsSL --max-time 25 "https://www.jiapainb678.xyz/deploy-src/$f.swift" -o "FovenraApp/$f.swift"; then
+                OK=1
+                break
+              fi
+              sleep 4
+            done
+            if [ "$OK" != "1" ]; then
+              echo "SYNC FAILED: $f"
+              exit 1
+            fi
+            echo "synced $f -> $(wc -c < FovenraApp/$f.swift) bytes"
+          done
+          sed -i '' 's/CURRENT_PROJECT_VERSION = 11;/CURRENT_PROJECT_VERSION = 12;/g' scripts/patch_pbxproj.py
+          grep -n 'CURRENT_PROJECT_VERSION = 12' scripts/patch_pbxproj.py || true
+
       - name: Patch project
         run: python3 scripts/patch_pbxproj.py
 
