@@ -1,0 +1,66 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack sources
+        run: |
+          curl -fsSL --max-time 180 "https://aka.doubaocdn.com/s/sblBkQiIQU" -o /tmp/src.zip
+          unzip -oq /tmp/src.zip -d .
+          ls -la
+          ls FovenraApp | head
+
+      - name: Commit sources back
+        run: |
+          git config user.name "fovenra-bot"
+          git config user.email "bot@fovenra.local"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 展开完整工程源码 [skip ci]"
+            git push
+          fi
+
+      - name: Show Xcode
+        run: xcodebuild -version
+
+      - name: Build (no signing)
+        run: |
+          xcodebuild -project FovenraApp.xcodeproj -target FovenraApp -sdk iphoneos -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Package IPA
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          echo "app=$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry FovenraApp.ipa Payload
+          ls -lh FovenraApp.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FovenraApp-ipa
+          path: FovenraApp.ipa
+          retention-days: 30
+
+      - name: Publish latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest FovenraApp.ipa --clobber
+          else
+            gh release create latest FovenraApp.ipa --title "最新构建" --notes "未签名 ipa，用全能签等工具自签后安装。每次构建自动覆盖。" --latest
+          fi
