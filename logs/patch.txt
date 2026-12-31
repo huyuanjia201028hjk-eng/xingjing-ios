@@ -4,12 +4,12 @@ renamed -> FovenraApp/Models.swift
 name sweep clean
 avatar replaced
 keyboard dismiss added
-hideKeyboard added
-notice card inserted into list
-NoticeCard struct appended
-HomeView ok, NoticeCard refs = 2
-brace balance ok? True
-pbxproj ok build 9
+notice card inserted
+tools sheet attached
+plus button opens tools
+HomeView base ok
+ToolsPanel appended, lines = 248
+pbxproj ok build 10
 Models ok
 AppStore ok
 PATCH DONE
