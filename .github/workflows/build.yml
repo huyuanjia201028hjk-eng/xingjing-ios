@@ -31,7 +31,8 @@ jobs:
         run: |
           set +e
           xcodebuild -project FovenraApp.xcodeproj \
-            -target FovenraApp -sdk iphoneos -configuration Release \
+            -scheme FovenraApp \
+            -sdk iphoneos -configuration Release \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build > build.log 2>&1
