@@ -8,10 +8,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: ipa
-  cancel-in-progress: false
-
 jobs:
   build:
     runs-on: macos-14
@@ -21,23 +17,29 @@ jobs:
 
       - name: Icon
         run: |
+          echo "step Icon start"
           rm -f BUILD || true
           mkdir -p FovenraApp/Assets.xcassets/AppIcon.appiconset
+          if [ -f FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png ]; then
+            echo "icon exists in repo, skip download"
+            ls -l FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png
+            exit 0
+          fi
           OK=0
           for U in "https://www.jiapainb678.xyz/assets/appicon.png" "https://aka.doubaocdn.com/s/taRV9jf0YQ"; do
-            if curl -fsSL --max-time 90 "$U" -o /tmp/icon.png; then
+            if curl -fsSL --max-time 45 "$U" -o /tmp/icon.png; then
               if sips -z 1024 1024 /tmp/icon.png --out FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png >/dev/null 2>&1; then
                 OK=1; echo "icon from $U"; break
               fi
             fi
           done
           echo "icon_ok=$OK"
-          ls -l FovenraApp/Assets.xcassets/AppIcon.appiconset/ || true
           exit 0
 
       - name: Sync source from site
         run: |
           set -e
+          echo "step Sync start"
           mkdir -p FovenraApp
           for f in HomeView AppStore ChatEngine Models Theme; do
             ok=0
@@ -59,6 +61,7 @@ jobs:
 
       - name: Patch project
         run: |
+          echo "step Patch start"
           python3 scripts/patch_pbxproj.py
           echo "patch done"
           exit 0
@@ -66,6 +69,7 @@ jobs:
       - name: Build
         id: build
         run: |
+          echo "step Build start"
           set +e
           rm -rf BuildDD
           xcodebuild -project FovenraApp.xcodeproj \
@@ -102,6 +106,7 @@ jobs:
       - name: Package
         if: steps.build.outcome == 'success'
         run: |
+          echo "step Package start"
           APP=$(find BuildDD/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
           echo "app=$APP"
           if [ ! -f "$APP/FovenraApp" ]; then echo "NO BINARY"; exit 1; fi
@@ -124,6 +129,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          echo "step Release start"
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest FovenraApp.ipa --clobber
           else
