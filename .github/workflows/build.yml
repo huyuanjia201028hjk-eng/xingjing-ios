@@ -3,11 +3,14 @@ name: Build unsigned IPA
 on:
   push:
     branches: [ main, master ]
-    tags: [ 'v*' ]
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: ipa
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -16,18 +19,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Show Xcode
-        run: xcodebuild -version
-
-      - name: Build (no signing)
+      - name: Diagnose project
         run: |
+          mkdir -p logs
+          echo "== xcodebuild -list ==" > logs/project.txt
+          xcodebuild -list -project FovenraApp.xcodeproj >> logs/project.txt 2>&1 || true
+          cat logs/project.txt
+
+      - name: Build
+        id: build
+        run: |
+          set +e
           xcodebuild -project FovenraApp.xcodeproj \
             -target FovenraApp -sdk iphoneos -configuration Release \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build
+            build > build.log 2>&1
+          echo "exit=$?"
+          grep -E "(error:|fatal error:|The following build commands failed)" build.log | head -60 > logs/errors.txt || true
+          wc -l build.log logs/errors.txt || true
+          tail -40 build.log
+
+      - name: Push diagnostics
+        if: always()
+        run: |
+          mkdir -p logs
+          if [ ! -s logs/errors.txt ]; then
+            grep -iE "(error|failed|cannot|no such)" build.log 2>/dev/null | head -60 > logs/errors.txt || true
+          fi
+          tail -150 build.log 2>/dev/null > logs/tail.txt || true
+          git config user.name "ci"
+          git config user.email "ci@local"
+          git add -A logs 2>/dev/null || true
+          git commit -m "ci: build diagnostics [skip ci]" || echo "nothing to commit"
+          git push || echo "push failed"
 
       - name: Package IPA
+        if: steps.build.outcome == 'success'
         run: |
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
           echo "app=$APP"
@@ -37,14 +65,14 @@ jobs:
           ls -lh FovenraApp.ipa
 
       - uses: actions/upload-artifact@v4
+        if: steps.build.outcome == 'success'
         with:
           name: FovenraApp-ipa
           path: FovenraApp.ipa
           retention-days: 30
 
-      # 固定直链：releases/download/latest/FovenraApp.ipa
-      # 每次 push 自动覆盖，全能签可以一直用同一个 URL 抓最新包
       - name: Publish latest release
+        if: steps.build.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
