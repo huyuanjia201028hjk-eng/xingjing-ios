@@ -1,0 +1,5 @@
+/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/AppStore.swift:110:28: error: unterminated string literal
+/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/AppStore.swift:112:114: error: unterminated string literal
+/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/AppStore.swift:113:61: error: unterminated string literal
+/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/AppStore.swift:114:1: error: unterminated string literal
+The following build commands failed:
