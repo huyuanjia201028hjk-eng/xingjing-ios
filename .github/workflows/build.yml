@@ -56,8 +56,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build > build.log 2>&1
           echo "exit=$?"
-          grep -E "(error:|fatal error:|The following build commands failed)" build.log | head -60 > logs/errors.txt || true
+          mkdir -p logs
+          grep -E "(error:|fatal error:)" build.log | head -40 > logs/errors.txt || true
+          cp build.log logs/build.log || true
           tail -40 build.log
+          if ! grep -q "BUILD SUCCEEDED" build.log; then
+            echo "COMPILE FAILED"
+            exit 1
+          fi
 
       - name: Push diagnostics
         if: always()
@@ -70,14 +76,21 @@ jobs:
           git config user.name "ci"
           git config user.email "ci@local"
           git add -A logs 2>/dev/null || true
-          git commit -m "ci: build diagnostics [skip ci]" || echo "nothing to commit"
-          git push || echo "push failed"
+          git commit -m "ci: build diagnostics [skip ci]" >/dev/null 2>&1 || true
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo pushed; break; fi
+            sleep 3
+          done
 
       - name: Package IPA
         if: steps.build.outcome == 'success'
         run: |
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
           echo "app=$APP"
+          if [ ! -f "$APP/FovenraApp" ]; then
+            echo "NO BINARY in app bundle"; exit 1
+          fi
           mkdir -p Payload
           cp -R "$APP" Payload/
           zip -qry FovenraApp.ipa Payload
