@@ -1,0 +1,288 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4D27E0D277C10FD128E30173 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6F8E001A63AB8EFA0213191 /* AppStore.swift */; };
+		8C971B68577B51AF4D9FB6AA /* ChatEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA8C391814A190B8F4ACCA65 /* ChatEngine.swift */; };
+		CEFC3E100BEC6BE1E7E8EDFE /* DrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1335A5F052E7708BFE8C68D8 /* DrawerView.swift */; };
+		735188B50DE5338C3077D6D8 /* FovenraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8476ED51201131B95E0F12B5 /* FovenraApp.swift */; };
+		70422568E97DD3F44BE19197 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F106D49CA6DDCF3EC026812 /* HomeView.swift */; };
+		F61E5F4E1C109E27A11693FB /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7EC630D705A0E0A2C906B5E /* Models.swift */; };
+		9DB438774F4DB4276B79FDFF /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D3A9CEE695D55135F782780 /* ProfileView.swift */; };
+		217A114E2F842854B9CD6EEC /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60D72E3B8D638DF10284DB70 /* RemoteImage.swift */; };
+		E64506B02A811191046FF3CF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54F4612DED72C00E7C66967D /* SettingsView.swift */; };
+		4AA65FD09FF063B1D7B17073 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844D05EFE0893E1DC2B71FA6 /* Theme.swift */; };
+		7C52592CFB298BEFDC580235 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 86DB401A1FF26505D9025321 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B6F8E001A63AB8EFA0213191 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		DA8C391814A190B8F4ACCA65 /* ChatEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatEngine.swift; sourceTree = "<group>"; };
+		1335A5F052E7708BFE8C68D8 /* DrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawerView.swift; sourceTree = "<group>"; };
+		8476ED51201131B95E0F12B5 /* FovenraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FovenraApp.swift; sourceTree = "<group>"; };
+		5F106D49CA6DDCF3EC026812 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B7EC630D705A0E0A2C906B5E /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		8D3A9CEE695D55135F782780 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		60D72E3B8D638DF10284DB70 /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
+		54F4612DED72C00E7C66967D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		844D05EFE0893E1DC2B71FA6 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		86DB401A1FF26505D9025321 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		40958EBC936C0F4F77C862AC /* FovenraApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FovenraApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		34602A770E3E6AC26FBA4D06 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4BB41E7C189C939F23612010 = {
+			isa = PBXGroup;
+			children = (
+				12E09CC1070E7F0A69CAD6EC /* FovenraApp */,
+				E0E1D7F7483D8E6CC29D8106 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		12E09CC1070E7F0A69CAD6EC /* FovenraApp */ = {
+			isa = PBXGroup;
+			children = (
+				B6F8E001A63AB8EFA0213191 /* AppStore.swift */,
+				DA8C391814A190B8F4ACCA65 /* ChatEngine.swift */,
+				1335A5F052E7708BFE8C68D8 /* DrawerView.swift */,
+				8476ED51201131B95E0F12B5 /* FovenraApp.swift */,
+				5F106D49CA6DDCF3EC026812 /* HomeView.swift */,
+				B7EC630D705A0E0A2C906B5E /* Models.swift */,
+				8D3A9CEE695D55135F782780 /* ProfileView.swift */,
+				60D72E3B8D638DF10284DB70 /* RemoteImage.swift */,
+				54F4612DED72C00E7C66967D /* SettingsView.swift */,
+				844D05EFE0893E1DC2B71FA6 /* Theme.swift */,
+				86DB401A1FF26505D9025321 /* Assets.xcassets */,
+			);
+			path = FovenraApp;
+			sourceTree = "<group>";
+		};
+		E0E1D7F7483D8E6CC29D8106 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				40958EBC936C0F4F77C862AC /* FovenraApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* FovenraApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD7B903BF5B76A92FBB9FF44 /* Build configuration list for PBXNativeTarget "FovenraApp" */;
+			buildPhases = (
+				0E0A521F6FCE65D35667A616 /* Sources */,
+				34602A770E3E6AC26FBA4D06 /* Frameworks */,
+				6EE38498534294A6FC4105B7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FovenraApp;
+			productName = FovenraApp;
+			productReference = 40958EBC936C0F4F77C862AC /* FovenraApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 6274E0C0E588DD8101015FC3 /* Build configuration list for PBXProject "FovenraApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = 4BB41E7C189C939F23612010;
+			productRefGroup = E0E1D7F7483D8E6CC29D8106 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* FovenraApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6EE38498534294A6FC4105B7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C52592CFB298BEFDC580235 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0E0A521F6FCE65D35667A616 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D27E0D277C10FD128E30173 /* AppStore.swift in Sources */,
+				8C971B68577B51AF4D9FB6AA /* ChatEngine.swift in Sources */,
+				CEFC3E100BEC6BE1E7E8EDFE /* DrawerView.swift in Sources */,
+				735188B50DE5338C3077D6D8 /* FovenraApp.swift in Sources */,
+				70422568E97DD3F44BE19197 /* HomeView.swift in Sources */,
+				F61E5F4E1C109E27A11693FB /* Models.swift in Sources */,
+				9DB438774F4DB4276B79FDFF /* ProfileView.swift in Sources */,
+				217A114E2F842854B9CD6EEC /* RemoteImage.swift in Sources */,
+				E64506B02A811191046FF3CF /* SettingsView.swift in Sources */,
+				4AA65FD09FF063B1D7B17073 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		62DB167AD1FF35F6D337AD5A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0DD86BB7E8E7E1EB1BBF1AEA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		37D138AEB6C6C5C12DE924AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "星境对话";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fovenra.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4AF35CA019638BAC537FA8C5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "星境对话";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fovenra.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6274E0C0E588DD8101015FC3 /* Build configuration list for PBXProject "FovenraApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				62DB167AD1FF35F6D337AD5A /* Debug */,
+				0DD86BB7E8E7E1EB1BBF1AEA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DD7B903BF5B76A92FBB9FF44 /* Build configuration list for PBXNativeTarget "FovenraApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				37D138AEB6C6C5C12DE924AF /* Debug */,
+				4AF35CA019638BAC537FA8C5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
