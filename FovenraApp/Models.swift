@@ -52,12 +52,15 @@ struct AIModel: Identifiable, Codable, Equatable, Hashable {
     var needsKey: Bool = true
 
     enum Vendor: String, Codable {
-        case openAICompatible   // OpenAI / DeepSeek / Moonshot / SiliconFlow / 自建
+        case openAICompatible   // OpenAI / DeepSeek / Moonshot / SiliconFlow / Pollinations
         case anthropic
         case gemini
     }
 
     static let presets: [AIModel] = [
+        // 免 Key，装上就能聊。走 Pollinations 的 OpenAI 兼容接口。
+        .init(id: "openai", name: "免 Key 试用", vendor: .openAICompatible,
+              endpoint: "https://text.pollinations.ai/openai", needsKey: false),
         .init(id: "gpt-4o-mini", name: "GPT-4o mini", vendor: .openAICompatible,
               endpoint: "https://api.openai.com/v1/chat/completions"),
         .init(id: "gpt-4o", name: "GPT-4o", vendor: .openAICompatible,
@@ -78,8 +81,6 @@ struct AIModel: Identifiable, Codable, Equatable, Hashable {
 }
 
 // MARK: - 远端配置（热更新用）
-/// App 启动时拉一次这个 JSON；拉不到就用内置默认值。
-/// 改文案 / 改状态行 / 改模型清单 / 改开关，都不用重新出包。
 struct RemoteConfig: Codable {
     var version: String = "1"
     var displayName: String = "星境对话"
@@ -94,4 +95,5 @@ struct RemoteConfig: Codable {
     static let fallback = RemoteConfig()
 
     static let configURL = URL(string: "https://www.jiapainb678.xyz/config/fovenra.json")!
+    static let ipaURL = URL(string: "https://github.com/huyuanjia201028hjk-eng/xingjing-ios/releases/download/latest/FovenraApp.ipa")!
 }

@@ -16,7 +16,7 @@ final class AppStore: ObservableObject {
     @Published var statusLine: String = "正在这台电脑上写代码"
 
     // 模型
-    @Published var modelID: String = "gpt-4o-mini"
+    @Published var modelID: String = "openai"
     @Published var models: [AIModel] = AIModel.presets
     @Published var keys: [String: String] = [:]
 
@@ -103,6 +103,10 @@ final class AppStore: ObservableObject {
             if !cfg.displayName.isEmpty { self.displayName = cfg.displayName }
             if !cfg.statusLine.isEmpty { self.statusLine = cfg.statusLine }
             if let m = cfg.models, !m.isEmpty { self.models = m }
+            // 选中的模型如果已经不在列表里，自动换到第一个（免 Key 那个）
+            if !self.models.contains(where: { $0.id == self.modelID }) {
+                self.modelID = self.models.first?.id ?? self.modelID
+            }
         }
     }
 
