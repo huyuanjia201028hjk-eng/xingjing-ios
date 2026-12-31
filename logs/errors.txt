@@ -1,6 +1,0 @@
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:395:9: error: expected ')' in expression list
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:411:9: error: expected ')' in expression list
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:497:99: error: consecutive statements on a line must be separated by ';'
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:497:99: error: expected expression
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:120:29: error: cannot find 'NoticeCard' in scope
-The following build commands failed:
