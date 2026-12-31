@@ -23,11 +23,17 @@ jobs:
         run: |
           rm -f BUILD || true
           mkdir -p FovenraApp/Assets.xcassets/AppIcon.appiconset
+          OK=0
           for U in "https://www.jiapainb678.xyz/assets/appicon.png" "https://aka.doubaocdn.com/s/taRV9jf0YQ"; do
             if curl -fsSL --max-time 90 "$U" -o /tmp/icon.png; then
-              if sips -z 1024 1024 /tmp/icon.png --out FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png >/dev/null 2>&1; then echo "icon from $U"; break; fi
+              if sips -z 1024 1024 /tmp/icon.png --out FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png >/dev/null 2>&1; then
+                OK=1; echo "icon from $U"; break
+              fi
             fi
           done
+          echo "icon_ok=$OK"
+          ls -l FovenraApp/Assets.xcassets/AppIcon.appiconset/ || true
+          exit 0
 
       - name: Sync source from site
         run: |
@@ -48,9 +54,14 @@ jobs:
           echo "build number $B"
           echo "$B" > BUILD_NUMBER.txt
           sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $B;/g" scripts/patch_pbxproj.py
+          echo "sync done"
+          exit 0
 
       - name: Patch project
-        run: python3 scripts/patch_pbxproj.py
+        run: |
+          python3 scripts/patch_pbxproj.py
+          echo "patch done"
+          exit 0
 
       - name: Build
         id: build
@@ -66,20 +77,27 @@ jobs:
           echo "exit=$?"
           tail -60 xbuild.log
           if ! grep -q "BUILD SUCCEEDED" xbuild.log; then echo "COMPILE FAILED"; exit 1; fi
+          exit 0
 
       - name: Diagnostics
         if: always()
         run: |
           mkdir -p logs
-          grep -E "error:|fatal error:|cannot find|no such module|does not conform|ambiguous|type-check" xbuild.log 2>/dev/null | head -60 > logs/errors.txt || true
-          tail -200 xbuild.log 2>/dev/null > logs/tail.txt || true
-          cp xbuild.log logs/build.log 2>/dev/null || true
+          if [ -f xbuild.log ]; then
+            grep -E "error:|fatal error:|cannot find|no such module|does not conform|ambiguous|type-check" xbuild.log 2>/dev/null | head -60 > logs/errors.txt || true
+            tail -200 xbuild.log 2>/dev/null > logs/tail.txt || true
+            cp xbuild.log logs/build.log 2>/dev/null || true
+          else
+            echo "xbuild.log missing - build step never ran" > logs/errors.txt
+            echo "no xbuild.log" > logs/tail.txt
+          fi
           git config user.name ci
           git config user.email ci@local
           git add -A logs BUILD_NUMBER.txt || true
           git commit -m "ci: diagnostics [skip ci]" >/dev/null 2>&1 || true
           git pull --rebase --autostash origin main || true
           git push origin HEAD:main || true
+          exit 0
 
       - name: Package
         if: steps.build.outcome == 'success'
@@ -92,6 +110,7 @@ jobs:
           cp -R "$APP" Payload/
           zip -qry FovenraApp.ipa Payload
           ls -lh FovenraApp.ipa
+          exit 0
 
       - uses: actions/upload-artifact@v4
         if: steps.build.outcome == 'success'
@@ -110,3 +129,4 @@ jobs:
           else
             gh release create latest FovenraApp.ipa --title "最新构建" --notes "未签名 ipa，全能签自签后安装。每次构建自动覆盖。" --latest
           fi
+          exit 0
