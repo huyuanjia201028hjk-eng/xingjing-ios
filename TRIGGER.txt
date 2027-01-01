@@ -1,1 +1,1 @@
-build22 2027-01-01T08:12Z logo rebrand + splash animation
+build23 2027-01-01T08:22Z fix F orientation (was upside down) + icon upright
