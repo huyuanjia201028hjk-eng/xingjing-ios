@@ -36,7 +36,7 @@ jobs:
       - name: Sync source from site
         run: |
           set -e
-          for f in HomeView AppStore ChatEngine Models Theme RemoteImage; do
+          for f in HomeView AppStore ChatEngine Models Theme RemoteImage DrawerView; do
             ok=0
             for t in 1 2 3; do
               if curl -fsSL --max-time 30 "https://www.jiapainb678.xyz/deploy-src/$f.swift?cb=$RANDOM$RANDOM" -o "FovenraApp/$f.swift"; then ok=1; break; fi

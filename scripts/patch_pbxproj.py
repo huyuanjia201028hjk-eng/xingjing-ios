@@ -69,6 +69,21 @@ try:
     if 'NSAllowsArbitraryLoads' not in s:
         s = s.replace(T * 4 + 'GENERATE_INFOPLIST_FILE = YES;',
                       T * 4 + 'GENERATE_INFOPLIST_FILE = YES;' + NL + T * 4 + 'INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads = YES;')
+
+    # 连接器所需权限说明：缺了会在调用那一刻直接崩，不是报错
+    PERMS = [
+        ('NSCalendarsUsageDescription', '读取你的日程，帮你安排和提醒'),
+        ('NSCalendarsFullAccessUsageDescription', '读取你的日程，帮你安排和提醒'),
+        ('NSRemindersUsageDescription', '读取提醒事项，帮你记事'),
+        ('NSRemindersFullAccessUsageDescription', '读取提醒事项，帮你记事'),
+        ('NSContactsUsageDescription', '查找联系人，方便你让它找人和记关系'),
+        ('NSPhotoLibraryUsageDescription', '读取你选中的照片'),
+    ]
+    for _k, _v in PERMS:
+        if _k not in s:
+            s = s.replace(T * 4 + 'GENERATE_INFOPLIST_FILE = YES;',
+                          T * 4 + 'GENERATE_INFOPLIST_FILE = YES;' + NL + T * 4 + 'INFOPLIST_KEY_' + _k + ' = "' + _v + '";')
+
     assert s.count('{') == s.count('}'), 'pbxproj brace mismatch'
     io.open(p, 'w', encoding='utf-8').write(s)
     out('pbxproj ok build 11')
