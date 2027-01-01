@@ -1,1 +1,1 @@
-build 28 - 2027-01-01T11:29Z - unify product name to Fovenra
+build 30 - 2027-01-01T11:50Z - connector entry moved to SideDrawer (was dead code in DrawerView)
