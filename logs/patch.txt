@@ -1,5 +1,3 @@
-renamed FovenraApp/AppStore.swift
-renamed FovenraApp/Models.swift
 name sweep clean
 ToolsPanel registered
 pbxproj ok build 11
