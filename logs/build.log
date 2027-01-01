@@ -7,80 +7,11 @@ Build settings from command line:
     CODE_SIGNING_REQUIRED = NO
     SDKROOT = iphoneos26.5
 
-2027-01-01 02:29:23.225 xcodebuild[1217:6742] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-01 02:42:02.636 xcodebuild[1199:6510] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
-{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:d0322079afe02fa3c11e5ed95e2696fc1404d199, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:6f0a788392e3d7e1229f0b1b8b161ff7de1688be, name:My Mac }
 { platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
-{ platform:visionOS Simulator, arch:arm64, variant:Designed for [iPad,iPhone], id:0A8B5A05-473E-40AA-8581-CF4CA6507C93, OS:26.2, name:Apple Vision Pro }
-{ platform:visionOS Simulator, arch:arm64, variant:Designed for [iPad,iPhone], id:A83AB5E7-599C-475B-AB87-E62E63AE27C9, OS:26.4.1, name:Apple Vision Pro }
-{ platform:visionOS Simulator, arch:arm64, variant:Designed for [iPad,iPhone], id:7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3, OS:26.5, name:Apple Vision Pro }
-{ platform:iOS Simulator, arch:arm64, id:0BAF49C7-5DE3-4DE5-9503-7412C4D6B6D9, OS:26.2, name:iPad (A16) }
-{ platform:iOS Simulator, arch:x86_64, id:0BAF49C7-5DE3-4DE5-9503-7412C4D6B6D9, OS:26.2, name:iPad (A16) }
-{ platform:iOS Simulator, arch:arm64, id:1658FB41-C90F-4815-A05A-4DD5D1C9B9DE, OS:26.4.1, name:iPad (A16) }
-{ platform:iOS Simulator, arch:x86_64, id:1658FB41-C90F-4815-A05A-4DD5D1C9B9DE, OS:26.4.1, name:iPad (A16) }
-{ platform:iOS Simulator, arch:arm64, id:B162E23C-3E15-4C71-AEEE-BEE2161DE1D6, OS:26.5, name:iPad (A16) }
-{ platform:iOS Simulator, arch:x86_64, id:B162E23C-3E15-4C71-AEEE-BEE2161DE1D6, OS:26.5, name:iPad (A16) }
-{ platform:iOS Simulator, arch:arm64, id:DE5242E5-94C1-421C-8F4B-168FC0B70BB4, OS:26.2, name:iPad Air 11-inch (M3) }
-{ platform:iOS Simulator, arch:x86_64, id:DE5242E5-94C1-421C-8F4B-168FC0B70BB4, OS:26.2, name:iPad Air 11-inch (M3) }
-{ platform:iOS Simulator, arch:arm64, id:71EE1B96-899F-400E-ABEA-5035C295FC70, OS:26.4.1, name:iPad Air 11-inch (M4) }
-{ platform:iOS Simulator, arch:x86_64, id:71EE1B96-899F-400E-ABEA-5035C295FC70, OS:26.4.1, name:iPad Air 11-inch (M4) }
-{ platform:iOS Simulator, arch:arm64, id:BB674A5A-607E-47FD-9BFA-9830B6BE4534, OS:26.5, name:iPad Air 11-inch (M4) }
-{ platform:iOS Simulator, arch:x86_64, id:BB674A5A-607E-47FD-9BFA-9830B6BE4534, OS:26.5, name:iPad Air 11-inch (M4) }
-{ platform:iOS Simulator, arch:arm64, id:D2D091E3-4C6B-409F-B568-FF406E5AE898, OS:26.2, name:iPad Air 13-inch (M3) }
-{ platform:iOS Simulator, arch:x86_64, id:D2D091E3-4C6B-409F-B568-FF406E5AE898, OS:26.2, name:iPad Air 13-inch (M3) }
-{ platform:iOS Simulator, arch:arm64, id:5B1E02B2-F4CB-4D99-990C-10F6FEE8FA43, OS:26.4.1, name:iPad Air 13-inch (M4) }
-{ platform:iOS Simulator, arch:x86_64, id:5B1E02B2-F4CB-4D99-990C-10F6FEE8FA43, OS:26.4.1, name:iPad Air 13-inch (M4) }
-{ platform:iOS Simulator, arch:arm64, id:509F0A29-898E-4AF4-9C04-5331C4B2EE30, OS:26.5, name:iPad Air 13-inch (M4) }
-{ platform:iOS Simulator, arch:x86_64, id:509F0A29-898E-4AF4-9C04-5331C4B2EE30, OS:26.5, name:iPad Air 13-inch (M4) }
-{ platform:iOS Simulator, arch:arm64, id:2897D55B-D852-4AE1-B583-58719982232E, OS:26.2, name:iPad Pro 11-inch (M5) }
-{ platform:iOS Simulator, arch:x86_64, id:2897D55B-D852-4AE1-B583-58719982232E, OS:26.2, name:iPad Pro 11-inch (M5) }
-{ platform:iOS Simulator, arch:arm64, id:411FBA9D-9BF5-44E5-A201-E88DF2BA7C73, OS:26.4.1, name:iPad Pro 11-inch (M5) }
-{ platform:iOS Simulator, arch:x86_64, id:411FBA9D-9BF5-44E5-A201-E88DF2BA7C73, OS:26.4.1, name:iPad Pro 11-inch (M5) }
-{ platform:iOS Simulator, arch:arm64, id:E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5, OS:26.5, name:iPad Pro 11-inch (M5) }
-{ platform:iOS Simulator, arch:x86_64, id:E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5, OS:26.5, name:iPad Pro 11-inch (M5) }
-{ platform:iOS Simulator, arch:arm64, id:B7280DEA-8D5A-496C-B84F-F991F229C2BA, OS:26.2, name:iPad Pro 13-inch (M5) }
-{ platform:iOS Simulator, arch:x86_64, id:B7280DEA-8D5A-496C-B84F-F991F229C2BA, OS:26.2, name:iPad Pro 13-inch (M5) }
-{ platform:iOS Simulator, arch:arm64, id:DA68B69B-3108-4305-BDA3-B1FDAE162398, OS:26.4.1, name:iPad Pro 13-inch (M5) }
-{ platform:iOS Simulator, arch:x86_64, id:DA68B69B-3108-4305-BDA3-B1FDAE162398, OS:26.4.1, name:iPad Pro 13-inch (M5) }
-{ platform:iOS Simulator, arch:arm64, id:841ABD24-B6C9-421B-A1DA-AF75DFD7C874, OS:26.5, name:iPad Pro 13-inch (M5) }
-{ platform:iOS Simulator, arch:x86_64, id:841ABD24-B6C9-421B-A1DA-AF75DFD7C874, OS:26.5, name:iPad Pro 13-inch (M5) }
-{ platform:iOS Simulator, arch:arm64, id:343DA99A-2BE9-4B14-ABDE-71E313ACE11F, OS:26.2, name:iPad mini (A17 Pro) }
-{ platform:iOS Simulator, arch:x86_64, id:343DA99A-2BE9-4B14-ABDE-71E313ACE11F, OS:26.2, name:iPad mini (A17 Pro) }
-{ platform:iOS Simulator, arch:arm64, id:DF189F80-41F7-43C9-99E1-93BF2AFDA36F, OS:26.4.1, name:iPad mini (A17 Pro) }
-{ platform:iOS Simulator, arch:x86_64, id:DF189F80-41F7-43C9-99E1-93BF2AFDA36F, OS:26.4.1, name:iPad mini (A17 Pro) }
-{ platform:iOS Simulator, arch:arm64, id:ED1E37F8-36C5-4898-8ABF-EE702F531759, OS:26.5, name:iPad mini (A17 Pro) }
-{ platform:iOS Simulator, arch:x86_64, id:ED1E37F8-36C5-4898-8ABF-EE702F531759, OS:26.5, name:iPad mini (A17 Pro) }
-{ platform:iOS Simulator, arch:arm64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
-{ platform:iOS Simulator, arch:x86_64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
-{ platform:iOS Simulator, arch:arm64, id:8AE78EEB-4FA1-45F8-B224-9DD122CDDA18, OS:26.2, name:iPhone 17 }
-{ platform:iOS Simulator, arch:x86_64, id:8AE78EEB-4FA1-45F8-B224-9DD122CDDA18, OS:26.2, name:iPhone 17 }
-{ platform:iOS Simulator, arch:arm64, id:6A1F4BAF-CA7C-40DC-94DF-F7EC156912F4, OS:26.4.1, name:iPhone 17 }
-{ platform:iOS Simulator, arch:x86_64, id:6A1F4BAF-CA7C-40DC-94DF-F7EC156912F4, OS:26.4.1, name:iPhone 17 }
-{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
-{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
-{ platform:iOS Simulator, arch:arm64, id:E532DC3C-15C7-4959-93EC-4FB8FC0D4585, OS:26.2, name:iPhone 17 Pro }
-{ platform:iOS Simulator, arch:x86_64, id:E532DC3C-15C7-4959-93EC-4FB8FC0D4585, OS:26.2, name:iPhone 17 Pro }
-{ platform:iOS Simulator, arch:arm64, id:74815C59-F2D8-41E2-BEEC-1E9FF785356A, OS:26.4.1, name:iPhone 17 Pro }
-{ platform:iOS Simulator, arch:x86_64, id:74815C59-F2D8-41E2-BEEC-1E9FF785356A, OS:26.4.1, name:iPhone 17 Pro }
-{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
-{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
-{ platform:iOS Simulator, arch:arm64, id:FE35E0E6-E9D0-43D9-B622-8DC82794E7D8, OS:26.2, name:iPhone 17 Pro Max }
-{ platform:iOS Simulator, arch:x86_64, id:FE35E0E6-E9D0-43D9-B622-8DC82794E7D8, OS:26.2, name:iPhone 17 Pro Max }
-{ platform:iOS Simulator, arch:arm64, id:20185151-E8A6-4B57-9FE6-C348195A2EB0, OS:26.4.1, name:iPhone 17 Pro Max }
-{ platform:iOS Simulator, arch:x86_64, id:20185151-E8A6-4B57-9FE6-C348195A2EB0, OS:26.4.1, name:iPhone 17 Pro Max }
-{ platform:iOS Simulator, arch:arm64, id:5BE88E82-DDE6-4997-8300-42700B0FD914, OS:26.5, name:iPhone 17 Pro Max }
-{ platform:iOS Simulator, arch:x86_64, id:5BE88E82-DDE6-4997-8300-42700B0FD914, OS:26.5, name:iPhone 17 Pro Max }
-{ platform:iOS Simulator, arch:arm64, id:0CB5E252-4DEF-4257-B57F-E18389ADE198, OS:26.4.1, name:iPhone 17e }
-{ platform:iOS Simulator, arch:x86_64, id:0CB5E252-4DEF-4257-B57F-E18389ADE198, OS:26.4.1, name:iPhone 17e }
-{ platform:iOS Simulator, arch:arm64, id:A1A70056-8531-4E08-904B-B405ED12AC34, OS:26.5, name:iPhone 17e }
-{ platform:iOS Simulator, arch:x86_64, id:A1A70056-8531-4E08-904B-B405ED12AC34, OS:26.5, name:iPhone 17e }
-{ platform:iOS Simulator, arch:arm64, id:16682C28-2453-4BAF-9691-5EC066D0EB9D, OS:26.2, name:iPhone Air }
-{ platform:iOS Simulator, arch:x86_64, id:16682C28-2453-4BAF-9691-5EC066D0EB9D, OS:26.2, name:iPhone Air }
-{ platform:iOS Simulator, arch:arm64, id:789839E7-CB1D-4DDE-8701-96FD8F0F6E4D, OS:26.4.1, name:iPhone Air }
-{ platform:iOS Simulator, arch:x86_64, id:789839E7-CB1D-4DDE-8701-96FD8F0F6E4D, OS:26.4.1, name:iPhone Air }
-{ platform:iOS Simulator, arch:arm64, id:6021438A-F2FE-4FAB-8823-F0743BA54C91, OS:26.5, name:iPhone Air }
-{ platform:iOS Simulator, arch:x86_64, id:6021438A-F2FE-4FAB-8823-F0743BA54C91, OS:26.5, name:iPhone Air }
 note: Using codesigning identity override: 
 ComputePackagePrebuildTargetDependencyGraph
 
@@ -111,12 +42,8 @@ ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/X
 
 ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Build description signature: 6910e1dad752ca1ccdd3c889bbc11d20
-Build description path: /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/XCBuildData/6910e1dad752ca1ccdd3c889bbc11d20.xcbuilddata
-ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
-    cd /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp.xcodeproj
-    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
-
+Build description signature: 1a8118324a4c884a716c5e33cc0bb537
+Build description path: /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/XCBuildData/1a8118324a4c884a716c5e33cc0bb537.xcbuilddata
 CreateBuildDirectory /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products
     cd /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp.xcodeproj
     builtin-create-build-directory /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products
@@ -125,13 +52,17 @@ CreateBuildDirectory /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/
     cd /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp.xcodeproj
     builtin-create-build-directory /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex
 
-CreateBuildDirectory /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
     cd /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp.xcodeproj
-    builtin-create-build-directory /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
 
 WriteAuxiliaryFile /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp-270cd2eb5bb8474dba32e54a8fa2ad18-VFS-iphoneos/all-product-headers.yaml
     cd /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp.xcodeproj
     write-file /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp-270cd2eb5bb8474dba32e54a8fa2ad18-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos
+    cd /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp.xcodeproj
+    builtin-create-build-directory /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos
 
 CreateBuildDirectory /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
     cd /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp.xcodeproj
@@ -205,13 +136,13 @@ MkDir /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Releas
     cd /Users/runner/work/xingjing-ios/xingjing-ios
     /bin/mkdir -p /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos/FovenraApp.app
 
-MkDir /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned (in target 'FovenraApp' from project 'FovenraApp')
-    cd /Users/runner/work/xingjing-ios/xingjing-ios
-    /bin/mkdir -p /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned
-
 MkDir /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/unthinned (in target 'FovenraApp' from project 'FovenraApp')
     cd /Users/runner/work/xingjing-ios/xingjing-ios
     /bin/mkdir -p /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned (in target 'FovenraApp' from project 'FovenraApp')
+    cd /Users/runner/work/xingjing-ios/xingjing-ios
+    /bin/mkdir -p /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned
 
 GenerateAssetSymbols /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/Assets.xcassets (in target 'FovenraApp' from project 'FovenraApp')
     cd /Users/runner/work/xingjing-ios/xingjing-ios
@@ -225,20 +156,6 @@ GenerateAssetSymbols /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/Ass
 CompileAssetCatalogVariant thinned /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos/FovenraApp.app /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/Assets.xcassets (in target 'FovenraApp' from project 'FovenraApp')
     cd /Users/runner/work/xingjing-ios/xingjing-ios
     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/Assets.xcassets --compile /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region zh-Hans --target-device iphone --minimum-deployment-target 16.4 --platform iphoneos
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1398:1: error: insufficient indentation of next 47 lines in multi-line string literal
-Fovenra 用户协议（服务条款）
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1491:1: note: should match space here
-    """
-^
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1398:1: note: change indentation of these lines to match closing delimiter
-Fovenra 用户协议（服务条款）
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1494:1: error: insufficient indentation of next 42 lines in multi-line string literal
-Fovenra 隐私政策
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1577:1: note: should match space here
-    """
-^
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1494:1: note: change indentation of these lines to match closing delimiter
-Fovenra 隐私政策
 /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1790:19: error: invalid escape sequence in literal
     @Environment(\.dismiss) private var dismiss
                   ^
@@ -273,20 +190,6 @@ enum LegalText {
 SwiftDriver FovenraApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FovenraApp' from project 'FovenraApp')
     cd /Users/runner/work/xingjing-ios/xingjing-ios
     builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name FovenraApp -O -whole-module-optimization @/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.4 -g -module-cache-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos -F /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64 -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-generated-files.hmap -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-own-target-headers.hmap -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-project-headers.hmap -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp-Swift.h -working-directory /Users/runner/work/xingjing-ios/xingjing-ios -no-emit-module-separately-wmo
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1398:1: error: Insufficient indentation of next 47 lines in multi-line string literal
-Fovenra 用户协议（服务条款） (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1491:1: note: Should match space here
-    """
-^ (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1398:1: note: Change indentation of these lines to match closing delimiter
-Fovenra 用户协议（服务条款） (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1494:1: error: Insufficient indentation of next 42 lines in multi-line string literal
-Fovenra 隐私政策 (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1577:1: note: Should match space here
-    """
-^ (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1494:1: note: Change indentation of these lines to match closing delimiter
-Fovenra 隐私政策 (in target 'FovenraApp' from project 'FovenraApp')
 /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1790:19: error: Invalid escape sequence in literal
     @Environment(\.dismiss) private var dismiss
                   ^ (in target 'FovenraApp' from project 'FovenraApp')

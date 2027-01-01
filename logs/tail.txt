@@ -1,10 +1,38 @@
-MkDir /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned (in target 'FovenraApp' from project 'FovenraApp')
+WriteAuxiliaryFile /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp.DependencyMetadataFileList (in target 'FovenraApp' from project 'FovenraApp')
     cd /Users/runner/work/xingjing-ios/xingjing-ios
-    /bin/mkdir -p /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned
+    write-file /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-project-headers.hmap (in target 'FovenraApp' from project 'FovenraApp')
+    cd /Users/runner/work/xingjing-ios/xingjing-ios
+    write-file /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-own-target-headers.hmap (in target 'FovenraApp' from project 'FovenraApp')
+    cd /Users/runner/work/xingjing-ios/xingjing-ios
+    write-file /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-generated-files.hmap (in target 'FovenraApp' from project 'FovenraApp')
+    cd /Users/runner/work/xingjing-ios/xingjing-ios
+    write-file /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-all-target-headers.hmap (in target 'FovenraApp' from project 'FovenraApp')
+    cd /Users/runner/work/xingjing-ios/xingjing-ios
+    write-file /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-all-non-framework-target-headers.hmap (in target 'FovenraApp' from project 'FovenraApp')
+    cd /Users/runner/work/xingjing-ios/xingjing-ios
+    write-file /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos/FovenraApp.app (in target 'FovenraApp' from project 'FovenraApp')
+    cd /Users/runner/work/xingjing-ios/xingjing-ios
+    /bin/mkdir -p /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos/FovenraApp.app
 
 MkDir /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/unthinned (in target 'FovenraApp' from project 'FovenraApp')
     cd /Users/runner/work/xingjing-ios/xingjing-ios
     /bin/mkdir -p /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned (in target 'FovenraApp' from project 'FovenraApp')
+    cd /Users/runner/work/xingjing-ios/xingjing-ios
+    /bin/mkdir -p /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned
 
 GenerateAssetSymbols /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/Assets.xcassets (in target 'FovenraApp' from project 'FovenraApp')
     cd /Users/runner/work/xingjing-ios/xingjing-ios
@@ -18,20 +46,6 @@ GenerateAssetSymbols /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/Ass
 CompileAssetCatalogVariant thinned /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos/FovenraApp.app /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/Assets.xcassets (in target 'FovenraApp' from project 'FovenraApp')
     cd /Users/runner/work/xingjing-ios/xingjing-ios
     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/Assets.xcassets --compile /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region zh-Hans --target-device iphone --minimum-deployment-target 16.4 --platform iphoneos
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1398:1: error: insufficient indentation of next 47 lines in multi-line string literal
-Fovenra 用户协议（服务条款）
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1491:1: note: should match space here
-    """
-^
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1398:1: note: change indentation of these lines to match closing delimiter
-Fovenra 用户协议（服务条款）
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1494:1: error: insufficient indentation of next 42 lines in multi-line string literal
-Fovenra 隐私政策
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1577:1: note: should match space here
-    """
-^
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1494:1: note: change indentation of these lines to match closing delimiter
-Fovenra 隐私政策
 /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1790:19: error: invalid escape sequence in literal
     @Environment(\.dismiss) private var dismiss
                   ^
@@ -66,20 +80,6 @@ enum LegalText {
 SwiftDriver FovenraApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FovenraApp' from project 'FovenraApp')
     cd /Users/runner/work/xingjing-ios/xingjing-ios
     builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name FovenraApp -O -whole-module-optimization @/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.4 -g -module-cache-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos -F /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64 -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-generated-files.hmap -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-own-target-headers.hmap -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/FovenraApp-project-headers.hmap -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/xingjing-ios/xingjing-ios/BuildDD/Build/Intermediates.noindex/FovenraApp.build/Release-iphoneos/FovenraApp.build/Objects-normal/arm64/FovenraApp-Swift.h -working-directory /Users/runner/work/xingjing-ios/xingjing-ios -no-emit-module-separately-wmo
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1398:1: error: Insufficient indentation of next 47 lines in multi-line string literal
-Fovenra 用户协议（服务条款） (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1491:1: note: Should match space here
-    """
-^ (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1398:1: note: Change indentation of these lines to match closing delimiter
-Fovenra 用户协议（服务条款） (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1494:1: error: Insufficient indentation of next 42 lines in multi-line string literal
-Fovenra 隐私政策 (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1577:1: note: Should match space here
-    """
-^ (in target 'FovenraApp' from project 'FovenraApp')
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1494:1: note: Change indentation of these lines to match closing delimiter
-Fovenra 隐私政策 (in target 'FovenraApp' from project 'FovenraApp')
 /Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:1790:19: error: Invalid escape sequence in literal
     @Environment(\.dismiss) private var dismiss
                   ^ (in target 'FovenraApp' from project 'FovenraApp')
