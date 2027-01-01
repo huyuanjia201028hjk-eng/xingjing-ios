@@ -10,25 +10,28 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
+      - name: Env
+        run: |
+          echo "step Env"
+          sw_vers || true
+          xcodebuild -version || true
+          xcodebuild -showsdks | tail -6 || true
+          exit 0
+
       - name: Icon
         run: |
-          echo "step Icon start"
+          echo "step Icon"
           rm -f BUILD || true
           mkdir -p FovenraApp/Assets.xcassets/AppIcon.appiconset
-          if [ -f FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png ]; then
-            echo "icon in repo"
-            exit 0
-          fi
+          if [ -f FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png ]; then echo "icon in repo"; exit 0; fi
           for U in "https://www.jiapainb678.xyz/assets/appicon.png" "https://aka.doubaocdn.com/s/taRV9jf0YQ"; do
             if curl -fsSL --max-time 45 "$U" -o /tmp/icon.png; then
-              if sips -z 1024 1024 /tmp/icon.png --out FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png >/dev/null 2>&1; then
-                echo "icon from $U"; break
-              fi
+              if sips -z 1024 1024 /tmp/icon.png --out FovenraApp/Assets.xcassets/AppIcon.appiconset/icon.png >/dev/null 2>&1; then echo "icon from $U"; break; fi
             fi
           done
           exit 0
@@ -36,7 +39,7 @@ jobs:
       - name: Sync source from site
         run: |
           set -e
-          echo "step Sync start"
+          echo "step Sync"
           for f in HomeView AppStore ChatEngine Models Theme; do
             ok=0
             for t in 1 2 3; do
@@ -55,19 +58,19 @@ jobs:
 
       - name: Patch project
         run: |
-          echo "step Patch start"
+          echo "step Patch"
           python3 scripts/patch_pbxproj.py
           exit 0
 
       - name: Build
         id: build
         run: |
-          echo "step Build start"
+          echo "step Build"
           set +e
           rm -rf BuildDD
           xcodebuild -project FovenraApp.xcodeproj -scheme FovenraApp -sdk iphoneos -configuration Release -derivedDataPath BuildDD CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > xbuild.log 2>&1
           echo "exit=$?"
-          tail -60 xbuild.log
+          tail -70 xbuild.log
           if ! grep -q "BUILD SUCCEEDED" xbuild.log; then echo "COMPILE FAILED"; exit 1; fi
           exit 0
 
@@ -77,12 +80,13 @@ jobs:
           mkdir -p logs
           if [ -f xbuild.log ]; then
             grep -E "error:|fatal error:|cannot find|no such module|does not conform|ambiguous|type-check" xbuild.log 2>/dev/null | head -60 > logs/errors.txt || true
-            tail -200 xbuild.log 2>/dev/null > logs/tail.txt || true
+            tail -250 xbuild.log 2>/dev/null > logs/tail.txt || true
             cp xbuild.log logs/build.log 2>/dev/null || true
           else
-            echo "xbuild.log missing - build step never ran" > logs/errors.txt
-            echo "no xbuild.log" > logs/tail.txt
+            echo "xbuild.log missing" > logs/errors.txt
           fi
+          sw_vers > logs/env.txt 2>&1 || true
+          xcodebuild -version >> logs/env.txt 2>&1 || true
           git config user.name ci
           git config user.email ci@local
           git add -A logs BUILD_NUMBER.txt || true
@@ -94,7 +98,7 @@ jobs:
       - name: Package
         if: steps.build.outcome == 'success'
         run: |
-          echo "step Package start"
+          echo "step Package"
           APP=$(find BuildDD/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
           echo "app=$APP"
           if [ ! -f "$APP/FovenraApp" ]; then echo "NO BINARY"; exit 1; fi
@@ -117,10 +121,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "step Release start"
-          if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest FovenraApp.ipa --clobber
-          else
-            gh release create latest FovenraApp.ipa --title "最新构建" --notes "未签名 ipa，全能签自签后安装。" --latest
-          fi
+          echo "step Release"
+          if gh release view latest >/dev/null 2>&1; then gh release upload latest FovenraApp.ipa --clobber; else gh release create latest FovenraApp.ipa --title "最新构建" --notes "未签名 ipa" --latest; fi
           exit 0
