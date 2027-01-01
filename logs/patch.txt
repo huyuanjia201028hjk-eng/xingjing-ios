@@ -1,5 +1,4 @@
 renamed FovenraApp/AppStore.swift
-renamed FovenraApp/DrawerView.swift
 renamed FovenraApp/Models.swift
 name sweep clean
 ToolsPanel registered
