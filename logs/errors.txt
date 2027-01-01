@@ -1,2 +1,0 @@
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:2229:16: error: cannot find 'filtered' in scope
-/Users/runner/work/xingjing-ios/xingjing-ios/FovenraApp/HomeView.swift:2235:31: error: cannot find 'filtered' in scope
