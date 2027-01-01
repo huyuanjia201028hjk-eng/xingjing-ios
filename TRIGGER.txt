@@ -1,1 +1,1 @@
-build 27 - 2027-01-01T11:16Z - date injection + search fallback + chatter fix
+build 28 - 2027-01-01T11:29Z - unify product name to Fovenra
