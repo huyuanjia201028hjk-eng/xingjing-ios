@@ -1,3 +1,3 @@
-build=07:56:06
+build=08:13:39
 build_outcome=success
--rw-r--r--  1 runner  staff  2358468 Jan  1 07:56 FovenraApp.ipa
+-rw-r--r--  1 runner  staff  904922 Jan  1 08:13 FovenraApp.ipa
