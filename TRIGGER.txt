@@ -1,1 +1,1 @@
-build 35 work mode retrigger2 2027-01-01T15:16Z
+build 36 fix dial-and-work-switch 2027-01-02T03:21Z
