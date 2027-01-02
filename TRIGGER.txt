@@ -1,1 +1,1 @@
-build 36 fix dial-and-work-switch 2027-01-02T03:21Z
+build 37 real photo reading 2027-01-02T03:34Z
